@@ -56,7 +56,7 @@ For $`q_n`$ in any compact subinterval of $`(0,1)`$ and all $`0\le r\le n`$, the
 
 ## What it costs to reach a spin pair
 
-Write $`a,b`$ for the input and surviving spins. For this calculation set $`x=2a/n`$ and $`y=2b/n`$. Use $`q,\rho`$ temporarily for the exact fractions $`q_n,\rho_n`$. A supported pair with a negative partial transpose satisfies
+Write $`a,b`$ for the input and surviving spins. Set $`x=2a/n`$ and $`y=2b/n`$. Use $`q,\rho`$ temporarily for the exact fractions $`q_n,\rho_n`$. A supported pair with a negative partial transpose satisfies
 
 ```math
 \begin{aligned}
@@ -100,7 +100,7 @@ m_N(j)&=\frac{2j+1}{N/2+j+1}\binom{N}{N/2-j},\\
 \end{aligned}
 ```
 
-The binomial bounds follow because $`t`$ is a mode for $`N`$ Bernoulli draws with success probability $`t/N`$. Its probability lies between $`1/(N+1)`$ and one, including the deterministic endpoints. The multiplicity prefactor lies in the same range. Consequently,
+For integer counts, the binomial bounds follow because $`t`$ is a mode for $`N`$ Bernoulli draws with success probability $`t/N`$. Its probability lies between $`1/(N+1)`$ and one, including the deterministic endpoints. The multiplicity prefactor lies in the same range. Consequently,
 
 ```math
 \begin{aligned}
@@ -124,7 +124,7 @@ For any allowed encoder, the [simulation by spin blocks](channel.md) and [partia
 \right).
 ```
 
-Here the sum runs over supported pairs. The logarithm bounds collective distillation across all flags, even when protocols process different flags together. Its excess over zero is bounded by the sum divided by $`\ln 2`$. There are at most $`(n+1)^2`$ terms and the spin ratio is bounded for loss fractions bounded away from zero. This proves
+Here the sum runs over supported pairs. The logarithm bounds collective distillation across all flags, even when protocols process different flags together. By concavity, the logarithm is at most the sum divided by $`\ln 2`$. There are at most $`(n+1)^2`$ terms and the spin ratio is bounded for loss fractions bounded away from zero. This proves
 
 ```math
 -\log_2 D(n,k,r)
@@ -227,7 +227,7 @@ c_q&=\frac{I''(x_*)}{2I'(x_*)^2}
 \end{aligned}
 ```
 
-Equality of the limiting fractions alone does not prescribe a universal power law. For example, take $`k=\lfloor qn\rfloor`$ and round $`r`$ to the nearest integer to $`n(\rho_*-1/\ln n)`$. Then the finite-size estimate gives
+Equality of the limiting fractions alone does not prescribe a universal power law. For example, take $`k=\lfloor qn\rfloor`$ and choose $`r`$ nearest to $`n(\rho_*-1/\ln n)`$. Then the finite-size estimate gives
 
 ```math
 -\log_2 D(n,k,r)=(c_q+o(1))\,n/(\ln n)^2.
