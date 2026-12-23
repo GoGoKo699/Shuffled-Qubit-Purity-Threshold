@@ -1,0 +1,58 @@
+# Shuffled Qubit Purity Threshold
+
+**How many clean qubits does a sender need to preserve entanglement when the link shuffles the carriers and loses some of them?**
+
+Suppose a link shuffles every batch of qubits and drops exactly half. If the sender fills every slot with half of a Bell pair, the recoverable entanglement decays exponentially in the batch size. Replacing **9%** of the travelling halves with clean qubits and applying a joint unitary before transmission keeps the yield bounded away from zero.
+
+The critical clean fraction at half loss is **8.1704166%** (rounded). The yield still vanishes at the exact boundary. The guarantee above it concerns ebits per batch, even as the number of qubits in a batch grows.
+
+## The law
+
+Alice retains the references. Of $`n`$ travelling qubits she may initialize up to $`r`$ in $`|0\rangle`$ and use Bell halves for the others. She encodes on these wires alone. Each independent batch undergoes a fresh hidden uniform permutation and loses $`k`$ qubits. After transmission the two laboratories may distill jointly across many batches using local operations and two-way classical communication. Every failed trial counts.
+
+Write $`D`$ for the optimal asymptotic ebits per batch, taking the many-batch limit first. For $`k/n\to q`$ with $`0\lt q\lt1`$, the critical fraction is
+
+```math
+\rho_*(q)=1-h_2\left(\frac{1}{2-q}\right),
+```
+
+where $`h_2`$ is binary entropy in bits. When $`r/n\to\rho`$, the yield tends to zero for $`\rho\le\rho_*(q)`$ and has positive lower limit for $`\rho\gt\rho_*(q)`$.
+
+| Fraction lost | Critical clean fraction |
+| ---: | ---: |
+| 10% | 0.200% |
+| 25% | 1.477% |
+| 50% | 8.170% |
+| 75% | 27.807% |
+
+For $`\sqrt n\ll k\ll n`$, the critical **number** of clean slots is asymptotic to $`k^2/(8n\ln 2)`$. The [threshold proof](science/threshold.md) covers both regimes. The [decay law](science/exponent.md) determines how rapidly useful entanglement disappears below a fixed-fraction threshold. Simply subtracting the clean fraction from the original decay exponent gives the wrong answer.
+
+## How the encoder works
+
+Clean slots reduce the dimension occupied by the input. Alice packs whole spaces of high total spin into the code, keeping a local record in her reference. The shuffle erases labels but leaves the spin degree of freedom intact. If $`a`$ is the input spin and $`b`$ the survivor spin, the conditional resource has partial transpose trace norm
+
+```math
+\max\left\{1,\frac{a+b+1}{k/2+1}\right\}.
+```
+
+Above the spin boundary one party measures a direction, the other aligns to it, and each retains two levels. The [filter](science/filter.md) succeeds with probability at least a quarter for qualifying blocks with $`k\ge2`$. A fixed relative excess gives a uniform fidelity advantage, which distillation converts into a positive rate. The [converse](science/channel.md) covers every permitted unitary, including encoders that mix spin sectors.
+
+The clean allowance applies separately to every preparation. The exact yield above threshold and the circuit cost of optimal finite-size encoding remain open here.
+
+## Read and reproduce
+
+* [Scientific account](science/README.md) with the model, proofs and a three-qubit example.
+* [Learning guide](learning/README.md) and [30 milestones](learning/MILESTONES.md).
+* [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib).
+* [Verification guide](verification/README.md) with expected results and numerical limits.
+
+From the repository root with Python 3.10 or later and NumPy installed, run
+
+```sh
+python3 -B verification/check_blocks.py
+python3 -B verification/check_exponent.py
+```
+
+## Purpose and contact
+
+This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

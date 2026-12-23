@@ -72,7 +72,7 @@ For any fixed $`c\gt0`$ with $`\lim c x_n\lt1`$, we claim
 nI(c x_n)+o(r_*).
 ```
 
-For the upper probability estimate take fixed $`\eta`$ first, then send it to zero. Indeed, $`I(c x_n)/I(x_n)`$ tends to $`I(c x)/I(x)`$ for $`x=q/(2-q)\gt0`$, and to $`c^2`$ for $`x=0`$.
+To obtain the Chernoff bound, apply Markov’s inequality to $`e^{t M_z}`$ whose mean is $`\cosh(t/2)^n`$, then minimize over positive $`t`$. At an interior cutoff the minimizing value satisfies $`\tanh(t/2)=2u/n`$. For the upper probability estimate take fixed $`\eta`$ first, then send it to zero. Indeed, $`I(c x_n)/I(x_n)`$ tends to $`I(c x)/I(x)`$ for $`x=q/(2-q)\gt0`$, and to $`c^2`$ for $`x=0`$.
 
 For the lower probability estimate tilt the signs so that $`M_z`$ has mean $`u+\sqrt n`$, with $`u=c a_*`$. Variance at most $`n/4`$ puts at least $`3/4`$ of the tilted probability between $`u`$ and $`u+2\sqrt n`$. At the tilted mean the log likelihood ratio of tilted to fair, in bits, is $`nI(2(u+\sqrt n)/n)`$. As a function of magnetic number it is affine with slope
 

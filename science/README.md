@@ -8,7 +8,7 @@ The key resource is the **dimension of the support**. With every travelling qubi
 
 1. [Source and channel](channel.md) turns the budget into a dimension constraint. Branching gives a conditional state of two spins. Covariance lets the same calculation bound arbitrary inputs.
 2. [Partial transpose](blocks.md) evaluates the trace norm of that state. A spin sum below or at half the number lost gives a positive partial transpose. Above it the size of the excess matters.
-3. [Local filter](filter.md) chooses a direction by measurement, aligns the other party and balances two magnetic levels. Counting all outcomes makes the success probability independent of spin size in the sense of a uniform lower bound.
+3. [Local filter](filter.md) chooses a direction by measurement, aligns the other party and balances two magnetic levels. The success probability is at least one quarter in every qualifying block with two or more losses.
 4. [Purity threshold](threshold.md) estimates the entire dimension available in useful sectors and proves necessity, sufficiency and the decay exponent for a vanishing loss fraction.
 5. [Fixed-loss exponent](exponent.md) solves the competition between atypical input spin and atypical survivor spin. The optimum changes before the positive-yield threshold.
 

@@ -1,0 +1,20 @@
+# Shuffled Qubit Purity Threshold
+
+> How many of n travelling Bell halves must the source be allowed to replace by clean qubits to sustain two-way entanglement after a hidden shuffle and k losses?
+
+## Read by question
+
+- [Overview](README.md) gives the critical fraction and numerical examples.
+- [Physical story](science/README.md) explains the hidden lost spin and the order of limits.
+- [Model and channel](science/channel.md) defines D(n,k,r), the flat input, Schur branching, simulation and whole-copy encoding.
+- [Block theorem](science/blocks.md) proves the exact partial transpose norm, including the sign change.
+- [Protocol](science/filter.md) constructs the two-level measurement, filter, recurrence and hashing with all failures counted.
+- [Threshold](science/threshold.md) proves both directions including equality and the moderate-deviation law in natural logs.
+- [Fixed loss](science/exponent.md) gives the bits-per-wire decay exponent and the switch of minimizer.
+- [Prior results](references/RELATED_WORK.md) separates inherited tools and different input or loss conventions.
+- [Learning guide](learning/README.md) connects Watrous to the [milestones](learning/MILESTONES.md).
+- [Checks](verification/README.md) describes physical permutation enumeration, a rank-eight encoder and direct numerical minimization.
+
+## Scope
+
+Each preparation has its own clean-qubit budget. Only travelling qubits enter the encoder. The permutation is independently redrawn. Take the many-batch limit first and report ebits per batch. A zero decay exponent can coexist with vanishing yield. Neither a pooled budget, independent random loss counts nor the exact optimum positive-side rate is established here.
