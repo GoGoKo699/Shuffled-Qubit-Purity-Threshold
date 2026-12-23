@@ -1,0 +1,28 @@
+# From permutation symmetry to a purity budget
+
+Begin with the [three-qubit example](../science/README.md). The lost pair can carry spin zero or spin one. If someone announced that value, half the branches would be perfect singlets. Without the announcement the mixture cannot yield even one asymptotically perfect Bell pair. Understanding that difference explains why the order of averaging and measuring matters throughout the proof.
+
+## A route through Watrous
+
+Use John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), Cambridge University Press, 2018. The links below open the author's [standard-layout manuscript](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf). Read the indicated sections as the questions arise.
+
+| Question | Book sections | Step in this project |
+| --- | --- | --- |
+| What can the laboratories do? | [6.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=332) and [6.2.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=353) | A whole noisy batch supplies one copy of the shared state. Its distillable entanglement is measured before the batch size changes. |
+| How can one bound a collective protocol? | [6.2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=360) and [6.3.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=367) | Partial transpose bounds the Bell overlap. A covariant teleportation measurement extends the bound from sector states to any encoded input. |
+| Why do spin labels matter? | [7.1.1–7.1.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=399) | A permutation-invariant operator may occupy many different spin spaces. Only the largest spin describes entirely symmetric vectors. |
+| Why randomize a measurement direction? | [7.2.1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=416) | An average over rotations of a two-level projector becomes a multiple of the identity. This makes a normalized measurement with many equally useful directions. |
+
+## Translate the objects
+
+The two local systems in the book become Alice's retained reference and Bob's surviving register. In a particular branch they reduce to spin spaces $`V_a`$ and $`V_b`$. The subscripts are angular momenta, so their dimensions are $`2a+1`$ and $`2b+1`$. The multiplicity $`m_n(a)`$ counts how many copies of a spin space fit inside the input. This count survives in the probability formula even though the label identifying an individual copy is lost.
+
+The usual maximally entangled vector on equal-dimensional systems can be changed into a spin singlet by a local unitary. The [channel derivation](../science/channel.md) uses the singlet to identify a physical state. The [spectrum calculation](../science/blocks.md) rotates **after transposition** as a mathematical device. Only the rotation is a physical operation in the [filter](../science/filter.md).
+
+## Work through half loss
+
+The typical survivor spin is about half the input spin. To have $`a+b\gt n/4`$, one therefore wants $`a\gt n/6`$. The fraction of the full input space at or above that spin has leading size $`2^{-n(1-h_2(1/3))}`$. Clean slots shrink the support fraction to $`2^{-s}`$. Matching the two exponents gives the threshold, but this estimate alone leaves equality undecided.
+
+The [tail proof](../science/threshold.md) controls the amount by which the spin sum can exceed the boundary. The [exponent proof](../science/exponent.md) then weighs the alternative of sending a lower spin and relying on an unusually favorable loss event. These arguments, the spin recurrence and the two-level filter supply the steps beyond the book. The [primary literature](../references/RELATED_WORK.md) gives the other research inputs, including recurrence and hashing.
+
+[Follow the 30 milestones](MILESTONES.md) · [Go to the proofs](../science/README.md)
