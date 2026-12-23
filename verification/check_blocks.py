@@ -126,24 +126,23 @@ def check_filter(block, p, r, k):
         block = block.reshape(p + 1, r + 1, p + 1, r + 1).transpose(1, 0, 3, 2)
         block = block.reshape((p + 1) * (r + 1), -1)
         p, r = r, p
-    idx = [r, r - 1, 2 * r + 1, 2 * r]
-    pair = block[np.ix_(idx, idx)]
     a, b, K = p / 2, r / 2, k / 2
-    A, d, S = a + b, a - b, a + b + K
-    x, y, c = (K - d) / S, (K + d) / S, 2 * sqrt(a * b) / S
-    w = (A * (A - 1) + K * (K + 1) - 2 * d**2) / (S * (S - 1))
-    predicted = np.diag([1, x, y, w])
-    predicted[0, 3] = predicted[3, 0] = -c
-    check(pair, predicted / (S + 1))
-
+    A = a + b
+    # Rotation by pi about y maps level h to level r-h with phase (-1)^h.
+    rotation = np.flipud(np.diag((-1.0) ** np.arange(r + 1)))
+    compress = np.kron(np.eye(p + 1)[:2], rotation[:2])
+    pair = compress @ block @ compress.T
+    check(pair[0, 0], 1 / (A + K + 1))
     diagonal = np.diag([1, 1, sqrt(b / a), sqrt(b / a)])
-    output = (p + 1) / 2 * diagonal @ pair @ diagonal
+    output = (p + 1) / 2 * (diagonal @ pair @ diagonal)
     probability = np.trace(output)
-    bell = np.array([1, 0, 0, -1]) / sqrt(2)
+    bell = np.array([1, 0, 0, 1]) / sqrt(2)
     fidelity = bell @ output @ bell / probability
+    gain = (2 * a + 1) * A * (A - K) / (4 * a * (A + K) * (A + K + 1))
+    check(probability * (fidelity - 0.5), gain)
     if not 0.25 - TOL <= probability <= 1 + TOL:
         raise AssertionError(f"Success probability {probability}")
-    if fidelity < 0.5 + (A - K) / (8 * S) - TOL:
+    if fidelity < 0.5 + (A - K) / (8 * (A + K)) - TOL:
         raise AssertionError(f"Bell fidelity {fidelity}")
 
 
@@ -205,7 +204,7 @@ def check_encoding():
                     continue
                 for matrix in maps[p]:
                     extended = np.kron(matrix, np.eye(r + 1))
-                    predicted += probability * extended @ block @ extended.conj().T
+                    predicted += probability * (extended @ block @ extended.conj().T)
             check(observed, predicted)
             comparisons += 1
     print(f"Rank-8 encoding passed for {comparisons} output sectors.")

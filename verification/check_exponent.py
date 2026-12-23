@@ -62,7 +62,7 @@ def numerical_search(q, rho):
     """
     xmin = max(0, 2 * q - 1)
     xlo, xhi, slo, shi = xmin, 1.0, 0.0, 1.0
-    for _ in range(10):
+    for step in range(12):
         xs, dx = np.linspace(xlo, xhi, 129, retstep=True)
         ss, ds = np.linspace(slo, shi, 129, retstep=True)
         x = xs[:, None]
@@ -74,7 +74,10 @@ def numerical_search(q, rho):
                 - np.minimum(rho, grid_rate(x)))
         i, j = np.unravel_index(np.argmin(cost), cost.shape)
         xlo, xhi = max(xmin, xs[i] - 2 * dx), min(1, xs[i] + 2 * dx)
-        slo, shi = max(0, ss[j] - 2 * ds), min(1, ss[j] + 2 * ds)
+        # A small change in x can move the optimum far along a short slice.
+        # Keep each full vertical range for the first three scans.
+        if step >= 2:
+            slo, shi = max(0, ss[j] - 2 * ds), min(1, ss[j] + 2 * ds)
     return xs[i], y[i, j], cost[i, j]
 
 

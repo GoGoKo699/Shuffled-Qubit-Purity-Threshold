@@ -1,0 +1,31 @@
+# Why giving up Bell pairs can help
+
+Imagine sending one half of each of a large collection of Bell pairs down a link that forgets the order. The receiver can still use collective angular momentum. If the link also loses half of the qubits, the useful entanglement of this source falls exponentially in the batch size. A different source, using nine clean qubits per hundred slots and a joint unitary before transmission, keeps a positive asymptotic yield.
+
+The key resource is the **dimension of the support**. With every travelling qubit maximally entangled, the transmitted register is maximally mixed. No unitary on that register can bias its spin probabilities. Clean slots shrink the support and let the encoder move it into sectors where enough spin survives.
+
+## Follow the calculation
+
+1. [Source and channel](channel.md) turns the budget into a dimension constraint. Branching gives a conditional state of two spins. Covariance lets the same calculation bound arbitrary inputs.
+2. [Partial transpose](blocks.md) evaluates the trace norm of that state. A spin sum below or at half the number lost gives a positive partial transpose. Above it the size of the excess matters.
+3. [Local filter](filter.md) chooses a direction by measurement, aligns the other party and balances two magnetic levels. Counting all outcomes makes the success probability independent of spin size in the sense of a uniform lower bound.
+4. [Purity threshold](threshold.md) estimates the entire dimension available in useful sectors and proves necessity, sufficiency and the decay exponent for a vanishing loss fraction.
+5. [Fixed-loss exponent](exponent.md) solves the competition between atypical input spin and atypical survivor spin. The optimum changes before the positive-yield threshold.
+
+## Two checks on the interpretation
+
+**Hidden spin.** Take three transmitted qubits and lose two. In the branch where input and survivor both have spin one half, the lost pair can have spin zero or one, with equal weights. The state is an equal mixture of a singlet and the normalized triplet projector. Its four Bell probabilities are
+
+```math
+(1/2,1/6,1/6,1/6).
+```
+
+It is PPT. Giving the parties the lost spin would let them keep a perfect singlet half the time in this branch. That extra record is unavailable.
+
+**The order of limits.** The parties process many independent batches at fixed $`n`$ before increasing $`n`$. This lets an exponentially rare flag contribute its true frequency. At fixed loss fraction the exponent is a statement about the optimum rate, with no guarantee of seeing the selected flag in a polynomial number of batches. The lower bound from recurrence is deliberately conservative.
+
+## Scope
+
+The critical cost concerns a hard clean-slot allowance in each preparation. An average across batches allows time sharing. For example, at half loss a source could spend nine percent on a fixed fraction of the batches, ignoring the rest, and still obtain positive yield with a smaller average. Neither the exact positive-side yield nor the best finite-block circuit is determined. At zero loss the no-purity endpoint is already known, and losing every qubit leaves a product across the laboratories. The threshold theorems exclude both endpoints and do not treat losses of order $`\sqrt n`$ or smaller.
+
+[Prior results](../references/RELATED_WORK.md) · [Finite calculations](../verification/README.md) · [Learning guide](../learning/README.md)
