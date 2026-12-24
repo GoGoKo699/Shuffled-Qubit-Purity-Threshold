@@ -27,8 +27,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '23b6764d8d1ebb21ab7dad4ca1baec1b53d36f5f'
-      PROOF_PAGE: 'science/rotation-bound.md'
+      CAPTURE_REVISION: 'ea32f3932b180ba33669ca4d48af4ed10d37132c'
+      PROOF_PAGE: 'science/unflagged.md'
     steps:
       - name: Check out validation helper source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
