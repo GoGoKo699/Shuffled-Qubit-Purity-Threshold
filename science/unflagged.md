@@ -19,23 +19,16 @@ s_\rho&=I^{-1}(\rho),\\
 \end{aligned}
 ```
 
-Binary entropy is in bits. The critical fraction is about **14.759482%**. The optimal yield obeys
+Binary entropy is in bits. The critical fraction is about **14.759482%**. Equality belongs to the vanishing-yield regime.
+
+* If $`\rho\le\rho_c`$, then $`D_{n,r}\to0`$.
+* If $`\rho\gt\rho_c`$, then $`\liminf_n D_{n,r}\gt0`$.
+
+Let $`E_{n,r}`$ be the supremum of the **logarithmic negativity** $`\log_2\|\omega_{AB}^{T_B}\|_1`$ of the delivered state over all permitted encoders. Its limit is
 
 ```math
-\begin{aligned}
-\rho\le\rho_c&\implies D_{n,r}\to0,\\
-\rho\gt\rho_c&\implies\liminf_n D_{n,r}\gt0.
-\end{aligned}
-```
-
-For the delivered state $`\omega_{AB}`$ the best **logarithmic negativity** has the exact limit
-
-```math
-\begin{aligned}
-&\lim_{n\to\infty}\sup_{\rm enc}
-  \log_2\|\omega_{AB}^{T_B}\|_1\\
-&\qquad=\log_2\max\{1,9s_\rho/4\}.
-\end{aligned}
+\lim_{n\to\infty} E_{n,r}
+=\log_2\max\{1,9s_\rho/4\}.
 ```
 
 This quantity bounds the rate from above. The exact positive distillation rate remains open.
