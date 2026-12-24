@@ -137,6 +137,6 @@ Finally let $`s`$ approach $`s_\rho`$ from below. Together with the uniform uppe
 \log_2\max\{1,9s_\rho/4\}.
 ```
 
-For $`s_\rho\le4/9`$ the matching lower bound follows from trace one. The Fourier test establishes a trace norm. The [two-level recovery](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/polarized.md) gives the operational positive-rate protocol.
+For $`s_\rho\le4/9`$ the matching lower bound follows from trace one. The Fourier test establishes a trace norm. The [two-level recovery](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/376f9e5c49564f12ed6e20b9a70b6d77d2bd57c4/science/polarized.md) gives the operational positive-rate protocol.
 
 [Threshold theorem](unflagged.md) · [Science guide](README.md)

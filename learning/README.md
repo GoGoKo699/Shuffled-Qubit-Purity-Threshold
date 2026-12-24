@@ -34,7 +34,7 @@ In the [unflagged model](../science/unflagged.md), each wire suffers a phase fli
 I(s)=1-h_2((1+s)/2).
 ```
 
-The channel shrinks the three Pauli components by $`3/5,3/5,4/5`$. Rotating a code from the equator to the pole now changes the physical experiment. Start with the [two-level recovery](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/polarized.md) along the positive x axis. The middle minor after partial transposition changes sign at $`s=4/9`$. Equating the two unwanted populations by a local filter turns every strict excess into a Bell fidelity advantage.
+The channel shrinks the three Pauli components by $`3/5,3/5,4/5`$. Rotating a code from the equator to the pole now changes the physical experiment. Start with the [two-level recovery](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/376f9e5c49564f12ed6e20b9a70b6d77d2bd57c4/science/polarized.md) along the positive x axis. The middle minor after partial transposition changes sign at $`s=4/9`$. Equating the two unwanted populations by a local filter turns every strict excess into a Bell fidelity advantage.
 
 Why can no other code do better at the boundary? In the [uniform bound](../science/rotation-bound.md), follow how the entire output register enters the rotation integral. Maximizing the phase coefficient over directions gives $`9s/4`$. For $`s\le 4/9`$ the transpose norm is at most one up to a vanishing error. The spin tail therefore forces the yield to vanish through the critical clean fraction $`I(4/9)=1-h_2(13/18)`$.
 
