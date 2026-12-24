@@ -24,7 +24,7 @@ Binary entropy is in bits. The critical fraction is about **14.759482%**. Equali
 * If $`\rho\le\rho_c`$, then $`D_{n,r}\to0`$.
 * If $`\rho\gt\rho_c`$, then $`\liminf_n D_{n,r}\gt0`$.
 
-Let $`E_{n,r}`$ be the supremum of the **logarithmic negativity** $`\log_2\|\omega_{AB}^{T_B}\|_1`$ of the delivered state over all permitted encoders. Its limit is
+For each delivered state, take the base-two logarithm of the trace norm of its partial transpose. Let $`E_{n,r}`$ be the supremum of this **logarithmic negativity** over permitted encoders. Its limit is
 
 ```math
 \lim_{n\to\infty} E_{n,r}
