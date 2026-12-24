@@ -4,7 +4,11 @@ Imagine sending one half of each of a large collection of Bell pairs down a link
 
 The key resource is the **dimension of the support**. With every travelling qubit maximally entangled, the transmitted register is maximally mixed. No unitary on that register can bias its spin probabilities. Clean slots shrink the support and let the encoder move it into sectors where enough spin survives.
 
-## Follow the calculation
+## When the noise leaves no flags
+
+In the [all-arrivals model](unflagged.md), phase flips single out an axis and independent replacement obscures the count. The input rank still limits how much total spin Alice can afford. At spin fraction $`s`$ the best direction gives a transition at $`9s/4=1`$. The [rotation proof](rotation-bound.md) controls arbitrary inputs on the entire spin space. A [flat input](flat-witness.md) attains the limiting partial transpose norm. For positive distillation it suffices to protect two levels in each of many copies of the same spin.
+
+## Follow the fixed-loss calculation
 
 1. [Source and channel](channel.md) turns the budget into a dimension constraint. Branching gives a conditional state of two spins. Covariance lets the same calculation bound arbitrary inputs.
 2. [Partial transpose](blocks.md) evaluates the trace norm of that state. A spin sum below or at half the number lost gives a positive partial transpose. Above it the size of the excess matters.

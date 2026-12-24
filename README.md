@@ -6,7 +6,13 @@ Suppose a link shuffles every batch of qubits and drops exactly half. If the sen
 
 The critical clean fraction at half loss is **8.1704166%** (rounded). The yield still vanishes at the exact boundary. The guarantee above it concerns ebits per batch, even as the number of qubits in a batch grows.
 
-## The law
+## What if every qubit arrives?
+
+A different link applies a phase flip with probability $`1/8`$ and then replaces the qubit by the maximally mixed state with probability $`1/5`$, independently on every wire. It reveals no error flags. The [critical clean fraction](science/unflagged.md) is **14.759482%** (rounded), with vanishing yield at equality. A 15% budget suffices.
+
+[Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation) derives the [two-level recovery](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/c4856041e455de0734dd0d52b2a1a5086fe675b5/science/polarized.md) on a spin polarized perpendicular to the phase axis. Here we determine the cost of preparing that spin and [bound every encoder](science/rotation-bound.md), including protocols that use all of Bob's spin information. The [optimal logarithmic negativity](science/flat-witness.md) gives a sharp test for when the yield vanishes. The exact positive rate remains open.
+
+## The law for a fixed number of lost qubits
 
 Alice retains the references. Of $`n`$ travelling qubits she may initialize up to $`r`$ in $`|0\rangle`$ and use Bell halves for the others. She encodes on these wires alone. Each independent batch undergoes a fresh hidden uniform permutation and loses $`k`$ qubits. After transmission the two laboratories may distill jointly across many batches using local operations and two-way classical communication. Every failed trial counts.
 
@@ -51,6 +57,7 @@ From the repository root with Python 3.10 or later and NumPy installed, run
 ```sh
 python3 -B verification/check_blocks.py
 python3 -B verification/check_exponent.py
+python3 -B verification/check_rotations.py
 ```
 
 ## Purpose and contact
