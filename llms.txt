@@ -1,6 +1,6 @@
 # Shuffled Qubit Purity Threshold
 
-> How many of n travelling Bell halves must the source be allowed to replace by clean qubits to sustain two-way entanglement after a hidden shuffle and k losses?
+> How many of n travelling Bell halves must the source be allowed to replace by clean qubits to sustain two-way entanglement after a hidden shuffle and either k losses or independent unflagged noise?
 
 ## Read by question
 
@@ -11,6 +11,9 @@
 - [Protocol](science/filter.md) constructs the two-level measurement, filter, recurrence and hashing with all failures counted.
 - [Threshold](science/threshold.md) proves both directions including equality and the moderate-deviation law in natural logs.
 - [Fixed loss](science/exponent.md) gives the bits-per-wire decay exponent and the switch of minimizer.
+- [Phase flips and unflagged replacement](science/unflagged.md) combines the unitary source with the two-level protocol from [Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation).
+- [Uniform converse](science/rotation-bound.md) keeps every output spin and bounds the transposed channel on arbitrary references.
+- [Sharpness](science/flat-witness.md) realizes the limiting logarithmic negativity under the flat-rank constraint.
 - [Prior results](references/RELATED_WORK.md) separates inherited tools and different input or loss conventions.
 - [Learning guide](learning/README.md) connects Watrous to the [milestones](learning/MILESTONES.md).
 - [Checks](verification/README.md) describes physical permutation enumeration, a rank-eight encoder and direct numerical minimization.

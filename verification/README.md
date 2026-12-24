@@ -1,11 +1,18 @@
 # Reproducing the numerical checks
 
-Run the following commands from this directory with Python 3.10 or later and NumPy installed. Both scripts are deterministic, read no external data and write no files. A failed comparison raises an exception.
+Run the following commands from this directory with Python 3.10 or later and NumPy installed. The three scripts are deterministic, read no external data and write no files. A failed comparison raises an exception.
 
 ```sh
 python3 -B check_blocks.py
 python3 -B check_exponent.py
+python3 -B check_rotations.py
 ```
+
+## All wires arrive
+
+[check_rotations.py](check_rotations.py) tests the [rotation bound](../science/rotation-bound.md) and the [norm witness](../science/flat-witness.md). It computes the axial phase coefficients, reconstructs planar Gram matrices by the signed number-state expansion, and checks the Fourier witness on growing squares. The limiting witness at spin fraction one half is $`9/8`$. These tests check constants and signs. The uniform error bound and the conversion to a flat spin input require the proofs.
+
+For the conditional output states and a physical qubit calculation, see the [recovery checks](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/verification/README.md).
 
 ## Physical qubit matrices
 

@@ -14,7 +14,15 @@ A lower spin can be realized using a symmetric core and local singlet padding. B
 
 [Baghali Khanian, Leung and Smith](https://arxiv.org/abs/2610.02176) constrain input marginals for memoryless channels. Averaging the **joint state** of reference and transmitted systems over permutations on the latter has an additional effect. Even the maximally mixed marginal is invariant while its purification can lose almost all of its entanglement under the shuffle.
 
-## Tools and scope of the result
+## Unflagged phase and replacement noise
+
+[Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/cafe68e2df0e763baccfb05178787e08ddd66d27/science/model.md) fixes the links, the missing records and the many-batch convention. Its [unencoded threshold](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/cafe68e2df0e763baccfb05178787e08ddd66d27/science/recovery.md) implies extinction for constant replacement probability when every input is a Bell half. With zeros, a unitary can concentrate weight on a linear spin. The companion [polarized calculation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/polarized.md) derives the measured spin weights and a balanced two-level recovery for that regime.
+
+[Ahmed et al.](https://arxiv.org/pdf/2612.35474) derive oscillator limits of qubit channels on symmetric inputs for coherent information. Their earlier [depolarizing analysis](https://arxiv.org/abs/2609.39747) treats isotropic noise. In the present source, limiting attention to the largest spin would discard almost all weight at any fixed clean fraction below one. A local Gaussian limit for a fixed code also leaves open the uniform converse over all spin inputs and all reference dimensions.
+
+The [rotation bound](../science/rotation-bound.md) controls the full output algebra, including Bob's measured spin. The determinant factors from singlets outside the symmetric core enter its noise scale. The [flat witness](../science/flat-witness.md) shows that the best logarithmic negativity reaches the resulting bound even under the unitary preparation rule. Only the zero versus positive distinction transfers directly to the optimized distillation rate. The fixed-loss decay exponent below concerns a separate physical channel.
+
+## Tools and scope of the fixed-loss result
 
 * [Livine and Terno](https://arxiv.org/abs/quant-ph/0502043) and [Moharramipour et al.](https://arxiv.org/abs/2406.08542) analyze entanglement of invariant mixtures. We use the familiar singlet reduction. A cut of the full invariant state and a pair of surviving spin spaces coupled to an unobserved third spin have different spectra.
 * The covariant LOCC simulation in [the channel proof](../science/channel.md) uses the irreducible teleportation principle, in particular [Pirandola, Appendix B.1, Lemma 3](https://arxiv.org/pdf/2610.06832). That paper studies an energy budget for bosonic channels. Here the hard rank cost selects which spin sectors can supply appreciable probability.
