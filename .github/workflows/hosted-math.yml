@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: 'ea32f3932b180ba33669ca4d48af4ed10d37132c'
+      CAPTURE_REVISION: '646f527c20ba73008ee6f71592812f61a14bb07c'
       PROOF_PAGE: 'science/unflagged.md'
     steps:
       - name: Check out validation helper source
