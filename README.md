@@ -10,7 +10,7 @@ The critical clean fraction at half loss is **8.1704166%** (rounded). The yield 
 
 A different link applies a phase flip with probability $`1/8`$ and then replaces the qubit by the maximally mixed state with probability $`1/5`$, independently on every wire. It reveals no error flags. The [critical clean fraction](science/unflagged.md) is **14.759482%** (rounded), with vanishing yield at equality. A 15% budget suffices.
 
-[Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation) derives the [two-level recovery](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/376f9e5c49564f12ed6e20b9a70b6d77d2bd57c4/science/polarized.md) on a spin polarized perpendicular to the phase axis. Here we determine the cost of preparing that spin and [bound every encoder](science/rotation-bound.md), including protocols that use all of Bob's spin information. The [optimal logarithmic negativity](science/flat-witness.md) gives a sharp test for when the yield vanishes. The exact positive rate remains open.
+[Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation) derives the [two-level recovery](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/c4856041e455de0734dd0d52b2a1a5086fe675b5/science/polarized.md) on a spin polarized perpendicular to the phase axis. Here we determine the cost of preparing that spin and [bound every encoder](science/rotation-bound.md), including protocols that use all of Bob's spin information. The [optimal logarithmic negativity](science/flat-witness.md) gives a sharp test for when the yield vanishes. The exact positive rate remains open.
 
 ## The law for a fixed number of lost qubits
 

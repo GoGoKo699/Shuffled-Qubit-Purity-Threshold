@@ -61,7 +61,7 @@ Fix $`0\lt s\lt s_\rho`$. Choose $`I(s)\lt\rho'\lt\rho`$, take $`r'=\lfloor n\rh
 
 ## Recovery from two levels
 
-Choose $`d=2`$ and the two highest magnetic levels along $`+x`$. Bob measures his spin $`\ell`$ and retains its highest two levels in the same direction, rejecting $`\ell=0`$ and every unsuccessful projection. The [full recovery calculation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/376f9e5c49564f12ed6e20b9a70b6d77d2bd57c4/science/polarized.md) derives the limiting matrix by rotation inversion and sums over the physical spin probabilities. These are pooled results before additional filtering. The minor is divided by the square of the unnormalized $`00`$ population.
+Choose $`d=2`$ and the two highest magnetic levels along $`+x`$. Bob measures his spin $`\ell`$ and retains its highest two levels in the same direction, rejecting $`\ell=0`$ and every unsuccessful projection. The [full recovery calculation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/c4856041e455de0734dd0d52b2a1a5086fe675b5/science/polarized.md) derives the limiting matrix by rotation inversion and sums over the physical spin probabilities. These are pooled results before additional filtering. The minor is divided by the square of the unnormalized $`00`$ population.
 
 | $`s`$ | Success | Bell fidelity | Transposed minor |
 | ---: | ---: | ---: | ---: |

@@ -168,7 +168,7 @@ Builds on M03, M10, M14 · Watrous §7.1 · [Spin cost and construction](../scie
 
 Use the top two x levels. Compare the sign of the transposed minor at $`s=2/5`$ and $`s=1/2`$. Explain how balancing the mismatch populations gives Bell fidelity above one half for every fixed $`s\gt4/9`$, and charge both projection and balancing failures.
 
-Builds on M06, M07, M22, M26 · Watrous §6.2.2 · [Unflagged recovery](../science/unflagged.md) · [Two-level calculation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/376f9e5c49564f12ed6e20b9a70b6d77d2bd57c4/science/polarized.md)
+Builds on M06, M07, M22, M26 · Watrous §6.2.2 · [Unflagged recovery](../science/unflagged.md) · [Two-level calculation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/c4856041e455de0734dd0d52b2a1a5086fe675b5/science/polarized.md)
 
 ### M28 · How can a bound include every output spin and reference?
 
