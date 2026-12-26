@@ -12,6 +12,12 @@ A different link applies a phase flip with probability $`1/8`$ and then replaces
 
 [Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation) derives the [two-level recovery](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/c4856041e455de0734dd0d52b2a1a5086fe675b5/science/polarized.md) on a spin polarized perpendicular to the phase axis. Here we determine the cost of preparing that spin and [bound every encoder](science/rotation-bound.md), including protocols that use all of Bob's spin information. The [optimal logarithmic negativity](science/flat-witness.md) gives a sharp test for when the yield vanishes. The exact positive rate remains open.
 
+## Can 45% correct routing make the yield grow?
+
+With the same unflagged noise and a clean budget of one slot in five, **the yield stays between positive constants**. Each batch fixes a uniform hidden set of $`\lceil9n/20\rceil`$ slots, then uniformly shuffles the rest. A deliberate second shuffle already gives a positive yield. Keeping the partial order cannot make that yield unbounded.
+
+The [polarization bound](science/routing.md) gives a sharp transition as the fixed fraction varies. The yield remains bounded through **48.089405%** (rounded) and grows linearly above the exact boundary. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) controls correlations with the retained reference. [Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md) gives the protocols on both sides.
+
 ## The law for a fixed number of lost qubits
 
 Alice retains the references. Of $`n`$ travelling qubits she may initialize up to $`r`$ in $`|0\rangle`$ and use Bell halves for the others. She encodes on these wires alone. Each independent batch undergoes a fresh hidden uniform permutation and loses $`k`$ qubits. After transmission the two laboratories may distill jointly across many batches using local operations and two-way classical communication. Every failed trial counts.
@@ -57,6 +63,7 @@ From the repository root with Python 3.10 or later and NumPy installed, run
 ```sh
 python3 -B verification/check_blocks.py
 python3 -B verification/check_exponent.py
+python3 -B verification/check_routing.py
 python3 -B verification/check_rotations.py
 ```
 

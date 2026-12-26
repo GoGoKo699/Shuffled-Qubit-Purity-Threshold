@@ -1,11 +1,12 @@
 # Reproducing the numerical checks
 
-Run the following commands from this directory with Python 3.10 or later and NumPy installed. The three scripts are deterministic, read no external data and write no files. A failed comparison raises an exception.
+Run the following commands from this directory with Python 3.10 or later and NumPy installed. The four scripts are deterministic, read no external data and write no files. A failed comparison raises an exception.
 
 ```sh
 python3 -B check_blocks.py
 python3 -B check_exponent.py
 python3 -B check_rotations.py
+python3 -B check_routing.py
 ```
 
 ## All wires arrive
@@ -13,6 +14,20 @@ python3 -B check_rotations.py
 [check_rotations.py](check_rotations.py) tests the [rotation bound](../science/rotation-bound.md) and the [norm witness](../science/flat-witness.md). It computes the axial phase coefficients, reconstructs planar Gram matrices by the signed number-state expansion, and checks the Fourier witness on growing squares. The limiting witness at spin fraction one half is $`9/8`$. These tests check constants and signs. The uniform error bound and the conversion to a flat spin input require the proofs.
 
 For the conditional output states and a physical qubit calculation, see the [recovery checks](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/c4856041e455de0734dd0d52b2a1a5086fe675b5/verification/README.md).
+
+## Hidden correct slots
+
+[check_routing.py](check_routing.py) constructs the Choi state directly from the flip and replacement maps. It compares the [directional determinant](../science/routing.md) with matrices at 61 inclinations and three azimuths. It finds the transition by bisecting the smallest eigenvalue at the pole. At 45% it checks that a pure replacement at the pole fails the test even though the radius $`3/4`$ passes.
+
+For each Pauli axis and one to three qubits the script integrates both the Gaussian measurement and its rotation representation with 48-point Gauss–Hermite quadrature. It checks the Choi eigenvalues after normalization by the physical noise. Finally it enumerates all nonempty subsets of five sites and verifies the sampling identities as operator equalities, so the input need not be a product.
+
+```text
+Entropy radius 0.5139922924, critical fraction 0.4808940482
+Smallest normalized Choi eigenvalue sampled 0.68831248
+All five-qubit subset operator identities passed.
+```
+
+The sampled eigenvalue concerns these finite tests only. The proof gives a uniform positive bound by averaging paired rotations over a shrinking interval. The [entropy argument](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) and [yield constructions](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md) cover the remaining steps.
 
 ## Physical qubit matrices
 

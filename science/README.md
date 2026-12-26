@@ -8,6 +8,12 @@ The key resource is the **dimension of the support**. With every travelling qubi
 
 In the [all-arrivals model](unflagged.md), phase flips single out an axis and independent replacement obscures the count. The input rank still limits how much total spin Alice can afford. At spin fraction $`s`$ the best direction gives a transition at $`9s/4=1`$. The [rotation proof](rotation-bound.md) controls arbitrary inputs on the entire spin space. A [flat input](flat-witness.md) attains the limiting partial transpose norm. For positive distillation it suffices to protect two levels in each of many copies of the same spin.
 
+## When some slots stay fixed
+
+With the same unflagged noise and one clean slot in five, a full shuffle already permits a positive yield. Even fixing 45% of slots secretly leaves the optimum bounded in ebits per batch. The [hidden routing proof](routing.md) starts by bounding spin on a fixed complement. It then estimates the polarization of random subsets without revealing the pin locations. This sharper estimate reaches the exact threshold for linear growth.
+
+After reading that proof, follow the [joint entropy comparison](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) and [two constructions](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md). The first keeps every pinned traveller and the whole reference. The second explains why losing additional routing information voluntarily still suffices below the transition.
+
 ## Follow the fixed-loss calculation
 
 1. [Source and channel](channel.md) turns the budget into a dimension constraint. Branching gives a conditional state of two spins. Covariance lets the same calculation bound arbitrary inputs.

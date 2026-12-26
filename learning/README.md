@@ -40,4 +40,12 @@ Why can no other code do better at the boundary? In the [uniform bound](../scien
 
 Finally, test whether a large norm is physically attainable. The [Fourier witness](../science/flat-witness.md) starts with unequal Schmidt coefficients. Replacing them by equal coefficients on a suitable subspace makes the witness compatible with unitary preparation. It determines the best limiting logarithmic negativity. The exact positive distillation rate remains open.
 
+## Why does the direction change under partial routing?
+
+Keep the unflagged noise and fix the clean budget at one in five. The equator was best for a **collective spin** after complete shuffling. The new test asks how strongly a **wrong arrival** can bias a nominal pair. The phase axis preserves that bias most effectively. In the [routing calculation](../science/routing.md), put a replacement vector of length $`3/4`$ along that axis and check the middle determinant $`91/10000`$ at 45% hidden pins. Then show that tilting the vector cannot destroy positivity.
+
+Return to Watrous §7.1 for permutation symmetry. A large total spin on a particular complement has an exponentially small weight. To reach the sharp threshold we need one estimate that works **on average** for random pin sets. Track a Gaussian measurement of the mean Pauli vector. Use Watrous §2.2 on channels and Choi matrices to check why averaging opposite rotations preserves a constant share of the true noisy channel even on a reference. The measurement is used only in the proof.
+
+Finally compare the [relative entropy bound](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) to the [deliberate reshuffle](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md). Explain why a positive yield, a bounded yield and a vanishing yield per wire are compatible here.
+
 [Follow the 30 milestones](MILESTONES.md) · [Go to the proofs](../science/README.md)
