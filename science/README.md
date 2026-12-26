@@ -12,7 +12,7 @@ In the [all-arrivals model](unflagged.md), phase flips single out an axis and in
 
 With the same unflagged noise and one clean slot in five, a full shuffle already permits a positive yield. Even fixing 45% of slots secretly leaves the optimum bounded in ebits per batch. The [hidden routing proof](routing.md) starts by bounding spin on a fixed complement. It then estimates the polarization of random subsets without revealing the pin locations. This sharper estimate reaches the exact threshold for linear growth.
 
-After reading that proof, follow the [joint entropy comparison](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) and [two constructions](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md). The first keeps every pinned traveller and the whole reference. The second explains why losing additional routing information voluntarily still suffices below the transition.
+After reading that proof, follow the [joint entropy comparison](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) and [two constructions](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/4cfdf9ceccb75d36d590b3b96a2e0798ec80d46b/science/routing.md). The first keeps every pinned traveller and the whole reference. The second explains why losing additional routing information voluntarily still suffices below the transition.
 
 ## Follow the fixed-loss calculation
 

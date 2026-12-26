@@ -46,6 +46,6 @@ Keep the unflagged noise and fix the clean budget at one in five. The equator wa
 
 Return to Watrous §7.1 for permutation symmetry. A large total spin on a particular complement has an exponentially small weight. To reach the sharp threshold we need one estimate that works **on average** for random pin sets. Track a Gaussian measurement of the mean Pauli vector. Use Watrous §2.2 on channels and Choi matrices to check why averaging opposite rotations preserves a constant share of the true noisy channel even on a reference. The measurement is used only in the proof.
 
-Finally compare the [relative entropy bound](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) to the [deliberate reshuffle](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md). Explain why a positive yield, a bounded yield and a vanishing yield per wire are compatible here.
+Finally compare the [relative entropy bound](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) to the [deliberate reshuffle](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/4cfdf9ceccb75d36d590b3b96a2e0798ec80d46b/science/routing.md). Explain why a positive yield, a bounded yield and a vanishing yield per wire are compatible here.
 
 [Follow the 30 milestones](MILESTONES.md) · [Go to the proofs](../science/README.md)

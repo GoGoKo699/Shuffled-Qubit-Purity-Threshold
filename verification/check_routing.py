@@ -1,6 +1,6 @@
 """Physical matrix checks for the hidden routing proof. Requires NumPy."""
 
-from itertools import combinations
+from itertools import combinations, permutations
 from math import cos, log2, pi, sin, sqrt
 
 import numpy as np
@@ -43,6 +43,23 @@ def root(fun):
         else:
             hi = mid
     return (lo + hi) / 2
+
+
+def check_restricted_twirl():
+    # At m=3 only spin one half survives the cutoff. Keep the whole Choi reference.
+    perm = [np.eye(8).reshape(2, 2, 2, 8).transpose(*order, 3).reshape(8, 8)
+            for order in permutations(range(3))]
+    low = np.eye(8) - sum(perm) / 6
+    vectors = [(u @ low).T.ravel() for u in perm]
+    j = sum(np.outer(v, v) for v in vectors) / 6
+    # Six axial directions reproduce spherical moments through order three.
+    q = sum(tensor([(I + sign * p / 3) / 2] * 3)
+            for sign in (-1, 1) for p in PAULI) / 6
+    weight = np.trace(low @ q).real
+    reference = np.kron(np.eye(8), q)
+    assert abs(weight - 4/9) < 1e-12
+    assert abs(np.linalg.eigvalsh((4 / weight) * reference - j)[0]) < 1e-12
+    assert np.linalg.eigvalsh((2 / weight) * reference - j)[0] < -.49
 
 
 def check_directions():
@@ -116,6 +133,7 @@ def check_sampling(n=5):
 
 
 if __name__ == "__main__":
+    check_restricted_twirl()
     check_directions()
     check_weak_measurement()
     check_sampling()

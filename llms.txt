@@ -15,8 +15,8 @@
 - [Uniform converse](science/rotation-bound.md) keeps every output spin and bounds the transposed channel on arbitrary references.
 - [Sharpness](science/flat-witness.md) realizes the limiting logarithmic negativity under the flat-rank constraint.
 - [Hidden correct slots](science/routing.md) bounds the effective polarization with the reference intact. At a 20% clean budget and the specified unflagged noise the yield is bounded through the exact routing threshold near 48.089405% and linear above it.
-- [Entropy proof](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) treats the fixed pin count and correlations within the shuffled complement.
-- [Achievability](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md) proves the constant and linear lower bounds with all failures counted.
+- [Entropy proof](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) treats the fixed pin count and correlations within the shuffled complement.
+- [Achievability](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/4cfdf9ceccb75d36d590b3b96a2e0798ec80d46b/science/routing.md) proves the constant and linear lower bounds with all failures counted.
 - [Prior results](references/RELATED_WORK.md) separates inherited tools and different input or loss conventions.
 - [Learning guide](learning/README.md) connects Watrous to the [milestones](learning/MILESTONES.md).
 - [Checks](verification/README.md) describes physical permutation enumeration, a rank-eight encoder and direct numerical minimization.

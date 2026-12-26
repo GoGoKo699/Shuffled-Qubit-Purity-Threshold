@@ -1,6 +1,6 @@
 # How much polarization can hidden routing exploit?
 
-At a budget of one clean qubit in five, **45% guaranteed correct slots still give only a bounded number of ebits per batch**. The distinction is between a fixed positive yield and a yield that grows with the number of travellers. A bound excluding only a positive rate per wire would leave that question open.
+At a budget of one clean qubit in five, **45% hidden pins still give only a bounded number of ebits per batch**. The distinction is between a fixed positive yield and a yield that grows with the number of travellers. A bound excluding only a positive rate per wire would leave that question open.
 
 ## Model and result
 
@@ -27,11 +27,11 @@ D_n(f)=
 \end{cases}
 ```
 
-The exact constant yield and optimal linear coefficient remain open. The rounding and fixed-$`f`$ convention matter. This statement makes no claim about sequences approaching the transition from above.
+The exact yield within these bounds remains open. The rounding and fixed-$`f`$ convention matter. This statement makes no claim about sequences approaching the transition from above.
 
 * Here we prove the polarization bounds with Alice's reference present and explain why an auxiliary measurement costs only a constant in the converse.
-* [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) bounds the relative entropy of the measured output to a separable state. It keeps the pin count exact and permits a joint decoder.
-* [Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md) gives the lower bounds. Bob can always reshuffle deliberately. Above the transition, Alice can reserve Bell signals and polarize the remaining travellers.
+* [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) bounds the relative entropy of the measured output to a separable state. It keeps the pin count exact and permits a joint decoder.
+* [Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/4cfdf9ceccb75d36d590b3b96a2e0798ec80d46b/science/routing.md) gives the lower bounds. Bob can always reshuffle deliberately. Above the transition, Alice can reserve Bell signals and polarize the remaining travellers.
 
 ## First test on the shuffled complement
 
@@ -48,7 +48,7 @@ The spin-$`j`$ projector on $`m`$ qubits has rank at most $`(m+1)\binom{m}{m/2-j
 \le (m+1)^2\,2^{r'-mI(a)}.
 ```
 
-At $`f=9/20`$ the choice $`a=3/4`$ gives exponential decay. The exponent per supplied wire tends to $`(11/20)I(3/4)-1/5\simeq0.05104`$ in bits.
+At $`f=9/20`$ the choice $`a=3/4`$ gives exponential decay. The exponent in this upper bound per supplied wire tends to $`(11/20)I(3/4)-1/5\simeq0.05104`$ in bits.
 
 The probability calculation uses only the marginal. The conclusion holds on the joint state. Twirling the complement kills coherences between different spins, leaves the spin factors intact and replaces their multiplicity factors by maximally mixed states. This follows from Schur's lemma applied entry by entry against **both** the reference and the pinned inputs. The high-spin part is therefore a positive summand of the indicated trace. Within a retained spin the mean Pauli vector has length at most $`2j/m`$, by testing its component along every unit direction.
 
@@ -76,7 +76,7 @@ p_j&\ge h(1-l/m)^{m-l}(l/m)^l\\
 
 The first line uses the common eigenvalue at magnetic weight $`l`$ inside the spin block in the polarization basis. For the second, $`l`$ is a mode of the binomial distribution with success probability $`l/m`$. Its probability is at least $`1/(m+1)`$.
 
-The replacement Choi matrix is $`I_{\rm in}\otimes Q_j`$, scalar $`p_j/(dh)`$ on the relevant output block. Multiplying it by $`d^2/p_j`$ dominates the restricted twirl Choi matrix. Summing over spins shows that the retained twirl is dominated in completely positive order by $`(m+1)^5`$ times replacement with the uniform mixture of these $`Q_j`$. Tensoring with the identity on pins and the reference preserves this order. This is the [full-twirl comparison](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/converse.md) with the replacement radii restricted by the source.
+The replacement Choi matrix is $`I_{\mathrm{in}}\otimes Q_j`$, scalar $`p_j/(dh)`$ on the relevant output block. Multiplying it by $`d^2/p_j`$ dominates the restricted twirl Choi matrix. Summing over spins shows that the retained twirl is dominated in completely positive order by $`(m+1)^5`$ times replacement with the uniform mixture of these $`Q_j`$. Tensoring with the identity on pins and the reference preserves this order. This adapts the [full-twirl comparison](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/90085aa49e6fdf6ff8159196ad33426b2143ce39/science/converse.md) with the replacement radii restricted by the source.
 
 This comparison pays a logarithmic cost in bits. We next remove that cost using the physical noise and a common estimate. The new argument treats the whole state, including its spin tail.
 
@@ -163,7 +163,7 @@ Every $`K_a(t)`$ commutes with total spin squared. Averaging the outcomes preser
 
 Taking $`h=4\log_2(n+1)/(nd)`$ for large $`n`$ bounds the expected squared excess by $`h^2+(n+1)^{-2}=O(1/n)`$. This step uses the stated per-preparation budget. The conditional states need not have flat spectra.
 
-Let $`v(t)`$ be the vector of conditional means of the three $`S_a`$. Each component in a chosen unit direction is at most $`v_j`$ on spin $`j`$. Consequently $`|v(t)|\le\mathbb E[v_j\mid t]`$. Jensen's inequality bounds the average squared distance of $`v(t)`$ to the ball of radius $`s_*`$ by the expected squared spin excess. The residual estimate bounds $`\mathbb E|t-v(t)|^2`$ by $`15/n`$. Projecting $`t`$ onto this ball gives $`u=u(t)`$ with $`\mathbb E|t-u|^2=O(1/n)`$. Applying the squared-sum inequality again yields
+Let $`v(t)`$ be the vector of conditional means of the three $`S_a`$. The component along any unit direction is at most $`v_j`$ on spin $`j`$. Consequently $`|v(t)|\le\mathbb E[v_j\mid t]`$. Jensen's inequality bounds the average squared distance of $`v(t)`$ to the ball of radius $`s_*`$ by the expected squared spin excess. The residual estimate bounds $`\mathbb E|t-v(t)|^2`$ by $`15/n`$. Projecting $`t`$ onto this ball gives $`u=u(t)`$ with $`\mathbb E|t-u|^2=O(1/n)`$. Applying the squared-sum inequality again yields
 
 ```math
 \mathbb E_t\sum_a
@@ -185,7 +185,7 @@ Choose the pins uniformly and uniformly order the complement. Any designated $`L
 \end{aligned}
 ```
 
-The second line vanishes for the sole subset at $`n=1`$. The estimate precedes the pin choice, so the mixed term has zero mean. We obtain uniformly in the encoder and in $`L`$
+The variance vanishes for the sole subset at $`n=1`$. The estimate precedes the pin choice, so the mixed term has zero mean. We obtain uniformly in the encoder and in $`L`$
 
 ```math
 \mathbb E_{t,T}\sum_a
@@ -193,7 +193,7 @@ The second line vanishes for the sole subset at $`n=1`$. The estimate precedes t
 \le C/L.
 ```
 
-Equivalently one can keep the pinned inputs and reference, twirl the complement and test the first $`L`$ remaining sites. The average over pin sets is essential at the smaller radius. The [entropy argument](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) uses the bound for successive untouched sets. The replacement noise makes the accumulated cost bounded. Without that step, summing $`1/L`$ down to a single site would allow logarithmic growth.
+Equivalently one can keep the pinned inputs and reference, twirl the complement and test the first $`L`$ remaining sites. The average over pin sets is essential at the smaller radius. The [entropy argument](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) uses the bound for successive untouched sets. The replacement noise makes the accumulated cost bounded. Without that step, summing $`1/L`$ down to a single site would allow logarithmic growth.
 
 ## Returning to the actual channel
 

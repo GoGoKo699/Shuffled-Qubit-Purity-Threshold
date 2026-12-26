@@ -17,9 +17,9 @@ For the conditional output states and a physical qubit calculation, see the [rec
 
 ## Hidden correct slots
 
-[check_routing.py](check_routing.py) constructs the Choi state directly from the flip and replacement maps. It compares the [directional determinant](../science/routing.md) with matrices at 61 inclinations and three azimuths. It finds the transition by bisecting the smallest eigenvalue at the pole. At 45% it checks that a pure replacement at the pole fails the test even though the radius $`3/4`$ passes.
+[check_routing.py](check_routing.py) enumerates all six permutations of three qubits, retaining the spin-one-half inputs and the complete Choi reference. It checks that the replacement comparison holds at factor nine and fails at half that factor. The script then constructs the Choi state directly from the flip and replacement maps. It compares the [directional determinant](../science/routing.md) with matrices at 61 inclinations and three azimuths. It finds the transition by bisecting the smallest eigenvalue at the pole. At 45% it checks that a pure replacement at the pole fails the test even though the radius $`3/4`$ passes.
 
-For each Pauli axis and one to three qubits the script integrates both the Gaussian measurement and its rotation representation with 48-point Gauss–Hermite quadrature. It checks the Choi eigenvalues after normalization by the physical noise. Finally it enumerates all nonempty subsets of five sites and verifies the sampling identities as operator equalities, so the input need not be a product.
+For each Pauli axis and one to three qubits the script integrates both the Gaussian measurement and its rotation representation with 48-point Gauss–Hermite quadrature. It checks the Choi eigenvalues after normalization by the physical noise. Finally it enumerates all nonempty subsets of five sites and verifies the sampling variance identities as operator equalities, so the input need not be a product.
 
 ```text
 Entropy radius 0.5139922924, critical fraction 0.4808940482
@@ -27,7 +27,7 @@ Smallest normalized Choi eigenvalue sampled 0.68831248
 All five-qubit subset operator identities passed.
 ```
 
-The sampled eigenvalue concerns these finite tests only. The proof gives a uniform positive bound by averaging paired rotations over a shrinking interval. The [entropy argument](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) and [yield constructions](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md) cover the remaining steps.
+The sampled eigenvalue concerns these finite tests only. The proof gives a uniform positive bound by averaging paired rotations over a shrinking interval. The [entropy argument](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) and [yield constructions](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/4cfdf9ceccb75d36d590b3b96a2e0798ec80d46b/science/routing.md) cover the remaining steps.
 
 ## Physical qubit matrices
 

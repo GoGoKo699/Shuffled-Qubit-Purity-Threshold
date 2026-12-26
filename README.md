@@ -16,7 +16,7 @@ A different link applies a phase flip with probability $`1/8`$ and then replaces
 
 With the same unflagged noise and a clean budget of one slot in five, **the yield stays between positive constants**. Each batch fixes a uniform hidden set of $`\lceil9n/20\rceil`$ slots, then uniformly shuffles the rest. A deliberate second shuffle already gives a positive yield. Keeping the partial order cannot make that yield unbounded.
 
-The [polarization bound](science/routing.md) gives a sharp transition as the fixed fraction varies. The yield remains bounded through **48.089405%** (rounded) and grows linearly above the exact boundary. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/main/science/routing.md) controls correlations with the retained reference. [Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/main/science/routing.md) gives the protocols on both sides.
+The [polarization bound](science/routing.md) gives a sharp transition as the fixed fraction varies. The yield remains bounded through **48.089405%** (rounded) and grows linearly above the exact boundary. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) controls correlations with the retained reference. [Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/4cfdf9ceccb75d36d590b3b96a2e0798ec80d46b/science/routing.md) gives the protocols on both sides.
 
 ## The law for a fixed number of lost qubits
 

@@ -32,3 +32,7 @@ The [rotation bound](../science/rotation-bound.md) controls the full output alge
 The contribution is the combined [purity threshold](../science/threshold.md) and [subthreshold exponent](../science/exponent.md) for a unitary encoder with a per-batch budget, supported by exact conditional spin calculations. No priority claim is needed for Schur decomposition, the spin weights, or PPT as an obstruction. The argument does not determine the exact two-way yield above threshold.
 
 [Structured bibliography](references.bib) · [Science guide](../science/README.md)
+
+## Repeated batches with hidden pins
+
+The [new polarization estimate](../science/routing.md) concerns the mean spin of a random subset. [Barnea, Renou, Fröwis and Gisin](https://arxiv.org/abs/1605.05956) study collective measurements of noncommuting observables. Here the readings are auxiliary. Positive order on the noisy channel with a reference is needed to return to the actual experiment. [Partial Shuffle Entanglement](https://github.com/GoGoKo699/Partial-Shuffle-Entanglement/blob/fd8e32edc023a8e1f7290898e2054347d6e13f60/science/routing.md) uses the estimate in a relative entropy argument. [Anonymous Bell Distillation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/4cfdf9ceccb75d36d590b3b96a2e0798ec80d46b/science/routing.md) constructs both achievable orders.
