@@ -170,20 +170,20 @@ Use the top two x levels. Compare the sign of the transposed minor at $`s=2/5`$ 
 
 Builds on M06, M07, M22, M26 · Watrous §6.2.2 · [Unflagged recovery](../science/unflagged.md) · [Two-level calculation](https://github.com/GoGoKo699/Anonymous-Bell-Distillation/blob/c4856041e455de0734dd0d52b2a1a5086fe675b5/science/polarized.md)
 
-### M28 · How can a bound include every output spin and reference?
+### M28 · Why does the equator set the critical budget?
 
-Recover the dual channel on collective rotations. Follow the reversed product order to the sum of the attenuation matrix and its cofactor matrix. Explain why the group coefficient estimate still holds when its scalar coefficients become matrices on a reference.
+Follow the reversed product in the dual rotation formula and explain why the coefficient estimate allows an arbitrary reference. Compute $`9s/4`$ at the equator and $`29s/16`$ at the pole. Maximize over inclinations and combine the uniform bound with the rank cap to deduce extinction through $`I(4/9)`$.
 
-Builds on M08, M13, M19, M26 · Watrous §§3.3, 7.1 · [Rotation bound](../science/rotation-bound.md)
+Builds on M08, M13, M14, M19, M26, M27 · Watrous §§3.3, 6.2.2, 7.1 · [Rotation bound](../science/rotation-bound.md) · [Threshold](../science/unflagged.md)
 
-### M29 · Why does the equator set the critical budget?
-
-Compute the phase coefficients $`9s/4`$ at the equator and $`29s/16`$ on the z axis. Maximize over inclinations, check how the error estimate stays uniform in spin, then combine the bound with the rank cap. Deduce extinction even at $`r/n\to1-h_2(13/18)`$.
-
-Builds on M14, M27, M28 · Watrous §§3.3, 6.2.2 · [Kernel factorization](../science/rotation-bound.md) · [Threshold](../science/unflagged.md)
-
-### M30 · Can the source attain the limiting transpose norm?
+### M29 · Can the source attain the limiting transpose norm?
 
 Cancel the rotation phase with a Fourier test on a square. Use the largest eigenvalue and purity of the probe’s spin marginal to show that the largest $`d`$ Schmidt weights carry almost all the mass. Explain why flattening them allows unitary preparation, and which additional work would be needed to turn the norm into an exact distillation rate.
 
-Builds on M03, M08, M26, M29 · Watrous §§3.3, 6.2.2 · [Flat witness](../science/flat-witness.md)
+Builds on M03, M08, M26, M28 · Watrous §§3.3, 6.2.2 · [Flat witness](../science/flat-witness.md)
+
+### M30 · Can more correct slots give unbounded yield?
+
+At 45% hidden pins and 20% clean slots, bound the shuffled complement's spin tail above $`3/4`$ and check the replacement channel in every direction. Explain where a polynomial comparison loses a logarithm. Recover the sharper radius by averaging over pin sets and justify the Gaussian measurement using Choi matrices. Compare the resulting constant bound with deliberate reshuffling.
+
+Builds on M04, M06, M07, M14, M26, M27 · Watrous §§2.2, 6.2.2, 7.1 · [Polarization and routing](../science/routing.md) · [Learning guide](README.md)
